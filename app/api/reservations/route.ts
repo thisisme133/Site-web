@@ -250,7 +250,7 @@ export async function PATCH(request: NextRequest) {
         break
       case 'demander_infos':
         statut = 'en_attente'
-        defaultMessage = 'Nous avons besoin d'informations complémentaires'
+        defaultMessage = "Nous avons besoin d'informations complémentaires"
         break
     }
 

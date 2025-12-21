@@ -1,14 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { Header } from "@/components/dsfr/header"
-import { Footer } from "@/components/dsfr/footer"
-import { ServiceCards } from "@/components/dsfr/service-cards"
-import { Agenda } from "@/components/dsfr/agenda"
+import { Header, Footer, ServiceCards, Agenda, BlogSection, FollowUs } from "@/components/animated"
 import { GardeForm } from "@/components/dsfr/garde-form"
 import { ComportementalisteForm } from "@/components/dsfr/comportementaliste-form"
-import { FollowUs } from "@/components/dsfr/follow-us"
-import { BlogSection } from "@/components/dsfr/blog-section"
 
 export default function Home() {
   const [activeForm, setActiveForm] = useState<"garde" | "comportementaliste" | null>(null)

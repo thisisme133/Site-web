@@ -16,14 +16,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="fr" data-fr-scheme="light">
-      <head>
-        <link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.14.2/dist/dsfr.min.css" />
-        <link rel="stylesheet" href="https://unpkg.com/@gouvfr/dsfr@1.14.2/dist/utility/utility.min.css" />
-      </head>
-      <body>
+    <html lang="fr" suppressHydrationWarning>
+      <body className="flex min-h-screen flex-col">
         {children}
-        <Script src="https://unpkg.com/@gouvfr/dsfr@1.14.2/dist/dsfr.module.min.js" strategy="afterInteractive" />
       </body>
     </html>
   )

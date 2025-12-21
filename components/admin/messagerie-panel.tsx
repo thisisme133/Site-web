@@ -132,43 +132,6 @@ export function MessageriePanel() {
     }
   }
 
-  const handleReservationAction = async (action: 'accepter' | 'refuser' | 'demander_infos') => {
-    if (!selectedConversation) return
-
-    try {
-      setUpdatingStatus(true)
-      setActionError(null)
-      const response = await fetch('/api/reservations', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: selectedConversation.reservationId,
-          action,
-          message: actionMessage || undefined,
-          piecesJointes: actionAttachments,
-        })
-      })
-
-      const data = await response.json()
-      if (!response.ok) {
-        throw new Error(data.error || 'Impossible de mettre à jour la réservation')
-      }
-
-      setActionSuccess('Réservation mise à jour')
-      setSelectedConversation(prev => prev ? { ...prev, statut: data.statut } : prev)
-      setActionMessage("")
-      setActionAttachments([])
-      await fetchMessages(selectedConversation.reservationId)
-      await fetchConversations()
-      setTimeout(() => setActionSuccess(null), 3000)
-    } catch (err) {
-      console.error('Erreur:', err)
-      setActionError(err instanceof Error ? err.message : 'Erreur inconnue')
-    } finally {
-      setUpdatingStatus(false)
-    }
-  }
-
   const markAsRead = async (conversationId: string) => {
     try {
       await fetch("/api/messages/mark-read", {
